@@ -370,36 +370,6 @@ code {
   color: #1f4e5f;
 }
 
-/* Contact Section */
-.contact-box {
-  background-color: #ffffff;
-  border: 1px solid #dfd7cb;
-  border-radius: 8px;
-  padding: 24px;
-  margin-top: 18px;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
-}
-
-.contact-label {
-  display: block;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #c45c3e;
-  text-transform: uppercase;
-  margin-bottom: 4px;
-}
-
-.contact-item a {
-  color: #1f4e5f;
-  text-decoration: none;
-}
-
-.contact-item a:hover {
-  text-decoration: underline;
-}
-
 /* Footer */
 .footer {
   background-color: #1f4e5f;
