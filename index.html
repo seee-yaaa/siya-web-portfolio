@@ -263,42 +263,183 @@ server.listen(PORT, () =&gt; {
           <figcaption>React app running at <code>http://localhost:5173/</code></figcaption>
         </figure>
         <details class="code-toggle">
-          <summary>View Code Snippet (App.jsx)</summary>
-          <pre><code>import { useState } from "react";
-
-function HeaderBanner({ name, college, subject }) {
+          <summary>View Code Snippet (CampusBites React App)</summary>
+          <pre><code>// --- 1. WelcomeMessage.jsx (JSX &amp; Fragments) ---
+function WelcomeMessage(props) {
   return (
-    &lt;header className="header"&gt;
-      &lt;h1&gt;React Basics Practical&lt;/h1&gt;
-      &lt;p&gt;{name} &amp;bull; {college} &amp;bull; {subject}&lt;/p&gt;
-    &lt;/header&gt;
+    &lt;&gt;
+      &lt;h1&gt;Welcome to CampusBites, {props.name ? props.name : 'Student'}!&lt;/h1&gt;
+      &lt;p&gt;Order fresh food easily from our college canteen.&lt;/p&gt;
+    &lt;/&gt;
   );
 }
 
-function App() {
-  const [practiceCount, setPracticeCount] = useState(0);
-  const [showTips, setShowTips] = useState(false);
+// --- 2. orderSlice.js (Redux Toolkit Slice) ---
+import { createSlice } from '@reduxjs/toolkit';
 
+const orderSlice = createSlice({
+  name: 'order',
+  initialState: { quantity: 0 },
+  reducers: {
+    increment: (state) =&gt; { state.quantity = state.quantity + 1; },
+    decrement: (state) =&gt; { if (state.quantity &gt; 0) state.quantity = state.quantity - 1; },
+    reset: (state) =&gt; { state.quantity = 0; }
+  }
+});
+export const { increment, decrement, reset } = orderSlice.actions;
+
+// --- 3. ThemeContext.jsx (Context API) ---
+import { createContext, useState } from 'react';
+export const ThemeContext = createContext();
+
+export function ThemeProvider(props) {
+  const [theme, setTheme] = useState('light');
+  function toggleTheme() { setTheme(theme === 'light' ? 'dark' : 'light'); }
   return (
-    &lt;div className="page"&gt;
-      &lt;HeaderBanner
-        name="Siya Shekhawat"
-        college="KLE Technological University"
-        subject="Web Technologies"
-      /&gt;
-      &lt;p&gt;Exercises Done: {practiceCount}&lt;/p&gt;
-      &lt;button onClick={() =&gt; setPracticeCount(practiceCount + 1)}&gt;
-        +1 Exercise
-      &lt;/button&gt;
-      &lt;button onClick={() =&gt; setShowTips(!showTips)}&gt;
-        {showTips ? "Hide Study Notes" : "Show Study Notes"}
-      &lt;/button&gt;
-      {showTips &amp;&amp; &lt;p&gt;Components return JSX and use props &amp;amp; useState.&lt;/p&gt;}
+    &lt;ThemeContext.Provider value={{ theme, toggleTheme }}&gt;
+      {props.children}
+    &lt;/ThemeContext.Provider&gt;
+  );
+}
+
+// --- 4. FoodCard.jsx (Props + Add to Order) ---
+import { useDispatch } from 'react-redux';
+
+function FoodCard(props) {
+  const dispatch = useDispatch();
+  return (
+    &lt;div className="food-card"&gt;
+      &lt;h3&gt;{props.name}&lt;/h3&gt;
+      &lt;p&gt;Category: {props.category}&lt;/p&gt;
+      &lt;p&gt;Price: ₹{props.price}&lt;/p&gt;
+      &lt;button onClick={() =&gt; dispatch(increment())}&gt;Add to Order&lt;/button&gt;
     &lt;/div&gt;
   );
 }
 
-export default App;</code></pre>
+// --- 5. OrderCounter.jsx (Redux + Conditional Rendering) ---
+import { useSelector } from 'react-redux';
+
+function OrderCounter() {
+  const quantity = useSelector((state) =&gt; state.order.quantity);
+  const dispatch = useDispatch();
+
+  let status = 'No items in order';
+  if (quantity &gt;= 1 &amp;&amp; quantity &lt;= 3) status = 'Small order - Quick pickup';
+  else if (quantity &gt;= 4 &amp;&amp; quantity &lt;= 7) status = 'Group order - Takes about 15 minutes';
+  else if (quantity &gt;= 8) status = 'Bulk order - Please allow extra time';
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Quantity: {quantity} | Status: {status}&lt;/p&gt;
+      &lt;button onClick={() =&gt; dispatch(increment())}&gt;+&lt;/button&gt;
+      &lt;button onClick={() =&gt; dispatch(decrement())} disabled={quantity === 0}&gt;-&lt;/button&gt;
+      &lt;button onClick={() =&gt; dispatch(reset())} disabled={quantity === 0}&gt;Reset&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+// --- 6. LiveClock.jsx (useEffect + Cleanup) ---
+import { useEffect } from 'react';
+
+function LiveClock() {
+  const [time, setTime] = useState(new Date());
+  useEffect(() =&gt; {
+    const timer = setInterval(() =&gt; setTime(new Date()), 1000);
+    return () =&gt; clearInterval(timer);
+  }, []);
+  return &lt;p&gt;{time.toLocaleTimeString()}&lt;/p&gt;;
+}
+
+// --- 7. CustomerRegistrationForm.jsx (Controlled Form + Callback Prop) ---
+function CustomerRegistrationForm(props) {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [preference, setPreference] = useState('Vegetarian');
+  const [error, setError] = useState('');
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    if (!name.trim() || !email.includes('@')) {
+      setError('Enter valid name and email.');
+      return;
+    }
+    props.onRegister({ id: Date.now(), name, email, preference });
+    setName(''); setEmail(''); setPreference('Vegetarian'); setError('');
+  }
+
+  return (
+    &lt;form onSubmit={handleSubmit} noValidate&gt;
+      {error &amp;&amp; &lt;p&gt;{error}&lt;/p&gt;}
+      &lt;input value={name} onChange={(e) =&gt; setName(e.target.value)} placeholder="Name" /&gt;
+      &lt;input value={email} onChange={(e) =&gt; setEmail(e.target.value)} placeholder="Email" /&gt;
+      &lt;select value={preference} onChange={(e) =&gt; setPreference(e.target.value)}&gt;
+        &lt;option&gt;Vegetarian&lt;/option&gt;
+        &lt;option&gt;Non-Vegetarian&lt;/option&gt;
+      &lt;/select&gt;
+      &lt;button type="submit"&gt;Register&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}
+
+// --- 8. CustomerDirectory.jsx (useEffect Fetch + Loading, Error, Cleanup) ---
+function CustomerDirectory(props) {
+  const [customers, setCustomers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() =&gt; {
+    const controller = new AbortController();
+    fetch('/data/customers.json', { signal: controller.signal })
+      .then((res) =&gt; res.json())
+      .then((data) =&gt; { setCustomers(data); setLoading(false); })
+      .catch((err) =&gt; { if (err.name !== 'AbortError') { setError(err.message); setLoading(false); } });
+    return () =&gt; controller.abort();
+  }, []);
+
+  if (loading) return &lt;p&gt;Loading...&lt;/p&gt;;
+  if (error) return &lt;p&gt;Error: {error}&lt;/p&gt;;
+  return &lt;ul&gt;{[...props.newCustomers, ...customers].map((c) =&gt; &lt;li key={c.id}&gt;{c.name}&lt;/li&gt;)}&lt;/ul&gt;;
+}
+
+// --- 9. ErrorBoundary.jsx (Class Component) ---
+import React from 'react';
+
+class ErrorBoundary extends React.Component {
+  constructor(props) { super(props); this.state = { hasError: false }; }
+  static getDerivedStateFromError() { return { hasError: true }; }
+  render() {
+    if (this.state.hasError) return &lt;h3&gt;Something went wrong.&lt;/h3&gt;;
+    return this.props.children;
+  }
+}
+
+// --- 10. App.jsx (Immutable CRUD + React Router) ---
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+
+function App() {
+  const [foodItems, setFoodItems] = useState([{ id: 1, name: 'Masala Dosa', category: 'South Indian', price: 60 }]);
+
+  function addFood(item) { setFoodItems([...foodItems, { id: Date.now(), ...item }]); }
+  function updateFood(id, data) { setFoodItems(foodItems.map((f) =&gt; (f.id === id ? { ...f, ...data } : f))); }
+  function deleteFood(id) { setFoodItems(foodItems.filter((f) =&gt; f.id !== id)); }
+
+  return (
+    &lt;BrowserRouter&gt;
+      &lt;nav&gt;
+        &lt;Link to="/"&gt;Home&lt;/Link&gt; | &lt;Link to="/menu"&gt;Menu&lt;/Link&gt; | &lt;Link to="/registration"&gt;Registration&lt;/Link&gt;
+      &lt;/nav&gt;
+      &lt;ErrorBoundary&gt;
+        &lt;Routes&gt;
+          &lt;Route path="/" element={&lt;HomePage /&gt;} /&gt;
+          &lt;Route path="/menu" element={&lt;MenuPage /&gt;} /&gt;
+          &lt;Route path="/registration" element={&lt;RegistrationPage /&gt;} /&gt;
+          &lt;Route path="*" element={&lt;NotFoundPage /&gt;} /&gt;
+        &lt;/Routes&gt;
+      &lt;/ErrorBoundary&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}</code></pre>
         </details>
       </article>
 
