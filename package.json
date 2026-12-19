@@ -1,0 +1,7 @@
+{
+  "name": "siya-web-portfolio",
+  "private": true,
+  "scripts": {
+    "build": "cd react-project && npm install && npm run build"
+  }
+}
