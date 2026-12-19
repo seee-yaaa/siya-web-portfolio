@@ -14,7 +14,7 @@
       <nav>
         <ul class="nav-links">
           <li><a href="#home">Home</a></li>
-          <li><a href="#about">About Me</a></li>
+          <li><a href="#about">About</a></li>
           <li><a href="#learnings">Learnings</a></li>
           <li><a href="#projects">Projects</a></li>
         </ul>
@@ -22,168 +22,124 @@
     </div>
   </header>
 
-  <main>
+  <main class="container">
+
     <section id="home" class="hero">
-      <div class="container hero-layout">
-        <div class="hero-text">
-          <p class="eyebrow">Web Technologies Laboratory</p>
-          <h1>Welcome to My Web Technology Portfolio</h1>
-          <p class="intro">
-            Hi, I am <strong>Siya Shekhawat</strong>, a Second Year Computer Science and Engineering student at KLE Technological University. This website brings together my Web Technologies lab assignments and what I learned step by step this semester.
-          </p>
-          <div class="hero-buttons">
-            <a href="#projects" class="btn btn-primary">View Practicals</a>
-            <a href="html-project/jaipur.html" class="btn btn-secondary">HTML: My Hometown Jaipur</a>
-          </div>
-        </div>
-        <div class="hero-image-box">
-          <img src="images/hawa-mahal.jpg" alt="Hawa Mahal in Jaipur">
-          <p class="caption">Hawa Mahal, Jaipur — my hometown</p>
+      <div class="hero-text">
+        <h1>Web Technology Portfolio</h1>
+        <p class="subtitle">
+          Hi, I am <strong>Siya Shekhawat</strong>, a Second Year CSE student at KLE Technological University. This page collects my Web Technologies laboratory assignments.
+        </p>
+        <p class="meta">Roll No: 653 &bull; USN: 01FE25BCS413 &bull; Jaipur, Rajasthan</p>
+        <div class="hero-links">
+          <a href="#projects" class="btn-solid">View Projects</a>
+          <a href="html-project/jaipur.html" class="text-link">HTML: Jaipur &rarr;</a>
         </div>
       </div>
+      <figure class="hero-photo">
+        <img src="images/hawa-mahal.jpg" alt="Hawa Mahal, Jaipur">
+        <figcaption>Hawa Mahal, Jaipur</figcaption>
+      </figure>
     </section>
 
-    <section id="about" class="section section-alt">
-      <div class="container">
-        <h2 class="section-title">About Me</h2>
-        <div class="about-layout">
-          <div class="about-text">
-            <p>
-              I am Siya Shekhawat, currently pursuing my second year of Bachelor of Engineering in Computer Science and Engineering at KLE Technological University. I am originally from Jaipur, Rajasthan.
-            </p>
-            <p>
-              Learning web development has helped me see how code turns into pages people can actually use. Before this lab, I mostly wrote console programs, so building websites with HTML, styling them with CSS, adding logic with JavaScript, and trying out Node.js and React has been an interesting experience.
-            </p>
-            <p>
-              This portfolio is a simple collection of my practical exercises so I can revisit the basics easily and keep improving my programming skills.
-            </p>
-          </div>
-          <div class="details-card">
-            <h3>Student Details</h3>
-            <table>
-              <tr>
-                <th>Name</th>
-                <td>Siya Shekhawat</td>
-              </tr>
-              <tr>
-                <th>Course</th>
-                <td>Computer Science and Engineering</td>
-              </tr>
-              <tr>
-                <th>Year</th>
-                <td>Second Year</td>
-              </tr>
-              <tr>
-                <th>College</th>
-                <td>KLE Technological University</td>
-              </tr>
-              <tr>
-                <th>Hometown</th>
-                <td>Jaipur, Rajasthan</td>
-              </tr>
-              <tr>
-                <th>Subject</th>
-                <td>Web Technologies</td>
-              </tr>
-              <tr>
-                <th>Roll Number</th>
-                <td>653</td>
-              </tr>
-              <tr>
-                <th>USN</th>
-                <td>01FE25BCS413</td>
-              </tr>
-            </table>
-          </div>
-        </div>
+    <section id="about" class="section">
+      <h2>About Me</h2>
+      <div class="about-grid">
+        <p>
+          I am a second-year Computer Science and Engineering student at KLE Technological University from Jaipur, Rajasthan. Through the Web Technologies lab, I learned how to build basic webpages with HTML and CSS, add interactivity with JavaScript, and experiment with Node.js and React.
+        </p>
+        <table class="info-table">
+          <tr><th>Name</th><td>Siya Shekhawat</td></tr>
+          <tr><th>Roll No / USN</th><td>653 / 01FE25BCS413</td></tr>
+          <tr><th>Course</th><td>CSE (Second Year)</td></tr>
+          <tr><th>College</th><td>KLE Technological University</td></tr>
+          <tr><th>Hometown</th><td>Jaipur, Rajasthan</td></tr>
+          <tr><th>Subject</th><td>Web Technologies</td></tr>
+        </table>
       </div>
     </section>
 
     <section id="learnings" class="section">
-      <div class="container">
-        <h2 class="section-title">Learnings</h2>
-        <p class="section-subtitle">Technologies covered in the Web Technologies laboratory.</p>
-        <div class="card-grid">
-          <div class="learning-card">
-            <h3>HTML</h3>
-            <p>Structuring webpages using headings, paragraphs, ordered and unordered lists, tables, links, and images.</p>
-          </div>
-          <div class="learning-card">
-            <h3>CSS</h3>
-            <p>Using inline, internal, and external stylesheets for colors, fonts, borders, margins, padding, and basic page layout.</p>
-          </div>
-          <div class="learning-card">
-            <h3>JavaScript</h3>
-            <p>Writing client-side logic with variables, operators, conditions, loops, functions, arrays, DOM updates, and form checks.</p>
-          </div>
-          <div class="learning-card">
-            <h3>Node.js</h3>
-            <p>Running JavaScript outside the browser, organizing code with modules, and building a basic local server using the HTTP module.</p>
-          </div>
-          <div class="learning-card">
-            <h3>React.js</h3>
-            <p>Creating simple single-page interfaces with Vite, JSX, reusable components, props, <code>useState</code>, events, and list rendering.</p>
-          </div>
-        </div>
-      </div>
+      <h2>Learnings</h2>
+      <ul class="learnings-list">
+        <li><strong>HTML</strong> — headings, paragraphs, lists, tables, links, and images.</li>
+        <li><strong>CSS</strong> — inline, internal, and external styles, colors, fonts, box model, and Flexbox.</li>
+        <li><strong>JavaScript</strong> — variables, operators, conditionals, loops, functions, arrays, DOM, and form validation.</li>
+        <li><strong>Node.js</strong> — running JavaScript with Node, custom and built-in modules, and the <code>http</code> server.</li>
+        <li><strong>React.js</strong> — Vite setup, JSX, components, props, <code>useState</code>, events, conditionals, and lists.</li>
+      </ul>
     </section>
 
-    <section id="projects" class="section section-alt">
-      <div class="container">
-        <h2 class="section-title">Projects &amp; Practical Assignments</h2>
-        <p class="section-subtitle">Each practical is stored in its own folder so it can be opened and demonstrated separately.</p>
+    <section id="projects" class="section">
+      <h2>Projects &amp; Practicals</h2>
 
-        <div class="card-grid project-grid">
-          <article class="project-card">
-            <span class="tag tag-html">HTML</span>
-            <h3>My Hometown: Jaipur</h3>
-            <p>A beginner-friendly webpage introducing Jaipur with its history, tourist attractions, culture, traditional food, and festivals.</p>
-            <a href="html-project/jaipur.html" class="card-link">Open Jaipur Page &rarr;</a>
-          </article>
+      <div class="simple-grid">
+        <article class="item">
+          <h3>HTML — My Hometown Jaipur</h3>
+          <p>A simple webpage about Jaipur's history, attractions, culture, food, and festivals.</p>
+          <a href="html-project/jaipur.html" class="text-link">Open jaipur.html &rarr;</a>
+        </article>
 
-          <article class="project-card">
-            <span class="tag tag-css">CSS</span>
-            <h3>CSS Concepts Showcase</h3>
-            <p>A practical page demonstrating inline, internal, and external CSS along with colors, text formatting, box model, borders, and simple layouts.</p>
-            <a href="css-project/index.html" class="card-link">Open CSS Practical &rarr;</a>
-          </article>
+        <article class="item">
+          <h3>CSS — Styling Showcase</h3>
+          <p>Inline, internal, and external CSS examples covering colors, fonts, borders, box model, and layout.</p>
+          <a href="css-project/index.html" class="text-link">Open CSS Practical &rarr;</a>
+        </article>
 
-          <article class="project-card">
-            <span class="tag tag-js">JavaScript</span>
-            <h3>JavaScript Basics Lab</h3>
-            <p>An interactive page covering variables, data types, operators, conditionals, loops, functions, arrays, DOM changes, and form validation.</p>
-            <a href="javascript-project/index.html" class="card-link">Open JS Practical &rarr;</a>
-          </article>
-
-          <article class="project-card">
-            <span class="tag tag-node">Node.js</span>
-            <h3>Basic HTTP Server</h3>
-            <p>A simple Node.js server using a custom module and the built-in <code>http</code> module to respond to browser requests locally.</p>
-            <p class="run-note">Run inside <code>node-project/</code>: <code>node server.js</code></p>
-            <div class="card-links-row">
-              <a href="http://localhost:3000" target="_blank" class="card-link">Open localhost:3000 &rarr;</a>
-              <a href="node-project/server.js" class="card-link secondary-link">View server.js</a>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <span class="tag tag-react">React.js</span>
-            <h3>Study Topic Tracker</h3>
-            <p>A small React app built with Vite showing JSX, components, props, <code>useState</code>, event handling, conditional rendering, and lists.</p>
-            <p class="run-note">Run locally in <code>react-project/</code>: <code>npm.cmd run dev</code> (localhost:5173)</p>
-            <div class="card-links-row">
-              <a href="react-project/dist/index.html" class="card-link">Open Live React App &rarr;</a>
-              <a href="http://localhost:5173/" target="_blank" class="card-link secondary-link">localhost:5173</a>
-            </div>
-          </article>
-        </div>
+        <article class="item">
+          <h3>JavaScript — Basics Lab</h3>
+          <p>Calculator, grade checker, multiplication table, arrays, DOM buttons, and form validation.</p>
+          <a href="javascript-project/index.html" class="text-link">Open JS Practical &rarr;</a>
+        </article>
       </div>
+
+      <article class="shot-section">
+        <div class="shot-header">
+          <div>
+            <h3>Node.js — Basic HTTP Server</h3>
+            <p class="muted">Screenshots from my local Node.js server (<code>node server.js</code> on <code>localhost:3000</code>).</p>
+          </div>
+          <a href="node-project/server.js" class="text-link">View server.js &rarr;</a>
+        </div>
+        <div class="shot-grid">
+          <figure class="shot-card">
+            <a href="images/node-home.png" target="_blank">
+              <img src="images/node-home.png" alt="Node.js server home page screenshot">
+            </a>
+            <figcaption>Home route (<code>/</code>)</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <a href="images/node-about.png" target="_blank">
+              <img src="images/node-about.png" alt="Node.js server about student table screenshot">
+            </a>
+            <figcaption>Student details route (<code>/about</code>)</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="shot-section">
+        <div class="shot-header">
+          <div>
+            <h3>React.js — Study Topic Tracker</h3>
+            <p class="muted">Screenshot of the Vite + React app running at <code>http://localhost:5173/</code>.</p>
+          </div>
+          <a href="react-project/dist/index.html" class="text-link">Open Live App &rarr;</a>
+        </div>
+        <figure class="shot-card shot-single">
+          <a href="images/react-app.png" target="_blank">
+            <img src="images/react-app.png" alt="React app running at localhost:5173">
+          </a>
+          <figcaption>React Basics Practical — <code>http://localhost:5173/</code></figcaption>
+        </figure>
+      </article>
+
     </section>
+
   </main>
 
   <footer class="footer">
     <div class="container">
-      <p>Siya Shekhawat &bull; Web Technologies Laboratory Portfolio &bull; KLE Technological University</p>
+      <p>Siya Shekhawat &bull; Web Technologies Lab &bull; KLE Technological University</p>
     </div>
   </footer>
 
