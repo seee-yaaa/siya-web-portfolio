@@ -1,5 +1,7 @@
 const studentDetails = {
   name: "Siya Shekhawat",
+  rollNumber: "653",
+  usn: "01FE25BCS413",
   course: "Computer Science and Engineering",
   year: "Second Year",
   college: "KLE Technological University",

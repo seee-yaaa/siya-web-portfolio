@@ -123,6 +123,8 @@ const server = http.createServer((req, res) => {
       <p>This information is imported from <code>./studentInfo.js</code> using <code>require()</code>.</p>
       <table>
         <tr><th>Name</th><td>${studentDetails.name}</td></tr>
+        <tr><th>Roll Number</th><td>${studentDetails.rollNumber}</td></tr>
+        <tr><th>USN</th><td>${studentDetails.usn}</td></tr>
         <tr><th>Course</th><td>${studentDetails.course}</td></tr>
         <tr><th>Year</th><td>${studentDetails.year}</td></tr>
         <tr><th>College</th><td>${studentDetails.college}</td></tr>
