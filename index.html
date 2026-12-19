@@ -73,64 +73,233 @@
     <section id="projects" class="section">
       <h2>Projects &amp; Practicals</h2>
 
-      <div class="simple-grid">
-        <article class="item">
-          <h3>HTML — My Hometown Jaipur</h3>
-          <p>A simple webpage about Jaipur's history, attractions, culture, food, and festivals.</p>
-          <a href="html-project/jaipur.html" class="text-link">Open jaipur.html &rarr;</a>
-        </article>
-
-        <article class="item">
-          <h3>CSS — Styling Showcase</h3>
-          <p>Inline, internal, and external CSS examples covering colors, fonts, borders, box model, and layout.</p>
-          <a href="css-project/index.html" class="text-link">Open CSS Practical &rarr;</a>
-        </article>
-
-        <article class="item">
-          <h3>JavaScript — Basics Lab</h3>
-          <p>Calculator, grade checker, multiplication table, arrays, DOM buttons, and form validation.</p>
-          <a href="javascript-project/index.html" class="text-link">Open JS Practical &rarr;</a>
-        </article>
-      </div>
-
-      <article class="shot-section">
+      <!-- HTML -->
+      <article class="project-block">
         <div class="shot-header">
           <div>
-            <h3>Node.js — Basic HTTP Server</h3>
-            <p class="muted">Screenshots from my local Node.js server (<code>node server.js</code> on <code>localhost:3000</code>).</p>
+            <h3>1. HTML — My Hometown Jaipur</h3>
+            <p class="muted">A simple webpage about Jaipur's history, attractions, culture, food, and festivals.</p>
+          </div>
+          <a href="html-project/jaipur.html" class="text-link">Open jaipur.html &rarr;</a>
+        </div>
+        <details class="code-toggle">
+          <summary>View Code Snippet (jaipur.html)</summary>
+          <pre><code>&lt;section id="intro"&gt;
+  &lt;h2&gt;Introduction to Jaipur&lt;/h2&gt;
+  &lt;p&gt;
+    Jaipur is the capital city of Rajasthan in northern India.
+    It is widely known as the &lt;strong&gt;Pink City&lt;/strong&gt;.
+  &lt;/p&gt;
+  &lt;img src="../images/hawa-mahal.jpg" alt="Hawa Mahal in Jaipur"&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;strong&gt;State:&lt;/strong&gt; Rajasthan&lt;/li&gt;
+    &lt;li&gt;&lt;strong&gt;Founded in:&lt;/strong&gt; 1727&lt;/li&gt;
+    &lt;li&gt;&lt;strong&gt;Founder:&lt;/strong&gt; Maharaja Sawai Jai Singh II&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/section&gt;
+
+&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Attraction&lt;/th&gt;
+    &lt;th&gt;Known For&lt;/th&gt;
+    &lt;th&gt;Best Time to Visit&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Hawa Mahal&lt;/td&gt;
+    &lt;td&gt;953 honeycomb windows &amp;amp; pink facade&lt;/td&gt;
+    &lt;td&gt;Early morning&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+        </details>
+      </article>
+
+      <!-- CSS -->
+      <article class="project-block">
+        <div class="shot-header">
+          <div>
+            <h3>2. CSS — Styling Showcase</h3>
+            <p class="muted">Inline, internal, and external CSS examples covering colors, fonts, borders, box model, and layout.</p>
+          </div>
+          <a href="css-project/index.html" class="text-link">Open CSS Practical &rarr;</a>
+        </div>
+        <details class="code-toggle">
+          <summary>View Code Snippet (style.css)</summary>
+          <pre><code>/* Box Model Example */
+.margin-demo {
+  background-color: #fae3d7;
+  padding: 20px;
+  border: 1px dashed #c45c3e;
+  text-align: center;
+}
+
+.border-demo {
+  background-color: #e4eff3;
+  border: 4px solid #1f4e5f;
+  padding: 22px;
+}
+
+/* Basic Two-Column Layout (Flexbox) */
+.flex-layout {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.flex-col {
+  flex: 1 1 260px;
+  background-color: #f2ede6;
+  padding: 16px;
+}</code></pre>
+        </details>
+      </article>
+
+      <!-- JavaScript -->
+      <article class="project-block">
+        <div class="shot-header">
+          <div>
+            <h3>3. JavaScript — Basics Lab</h3>
+            <p class="muted">Calculator, grade checker, multiplication table, arrays, DOM buttons, and form validation.</p>
+          </div>
+          <a href="javascript-project/index.html" class="text-link">Open JS Practical &rarr;</a>
+        </div>
+        <details class="code-toggle">
+          <summary>View Code Snippet (script.js)</summary>
+          <pre><code>// Operators (Calculator)
+function calculate(operator) {
+  let a = Number(document.getElementById("num1").value);
+  let b = Number(document.getElementById("num2").value);
+  let answer;
+
+  if (operator === "+") {
+    answer = a + b;
+  } else if (operator === "-") {
+    answer = a - b;
+  } else if (operator === "*") {
+    answer = a * b;
+  } else if (operator === "/") {
+    if (b === 0) {
+      document.getElementById("calcOutput").innerText = "Cannot divide by zero.";
+      return;
+    }
+    answer = (a / b).toFixed(2);
+  }
+
+  document.getElementById("calcOutput").innerText =
+    a + " " + operator + " " + b + " = " + answer;
+}
+
+// Form Validation
+feedbackForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+  let name = document.getElementById("userName").value.trim();
+  if (name === "") {
+    result.className = "error-msg";
+    result.innerText = "Please enter your name.";
+    return;
+  }
+});</code></pre>
+        </details>
+      </article>
+
+      <!-- Node.js -->
+      <article class="project-block">
+        <div class="shot-header">
+          <div>
+            <h3>4. Node.js — Basic HTTP Server</h3>
+            <p class="muted">Node.js server using built-in <code>http</code> and <code>os</code> modules plus a custom module (<code>node server.js</code>).</p>
           </div>
           <a href="node-project/server.js" class="text-link">View server.js &rarr;</a>
         </div>
-        <div class="shot-grid">
-          <figure class="shot-card">
-            <a href="images/node-home.png" target="_blank">
-              <img src="images/node-home.png" alt="Node.js server home page screenshot">
-            </a>
-            <figcaption>Home route (<code>/</code>)</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <a href="images/node-about.png" target="_blank">
-              <img src="images/node-about.png" alt="Node.js server about student table screenshot">
-            </a>
-            <figcaption>Student details route (<code>/about</code>)</figcaption>
-          </figure>
-        </div>
+        <figure class="shot-card shot-single">
+          <a href="images/node-student-form.png" target="_blank">
+            <img src="images/node-student-form.png" alt="Node.js student registration form output">
+          </a>
+          <figcaption>Node.js output preview</figcaption>
+        </figure>
+        <details class="code-toggle">
+          <summary>View Code Snippet (studentInfo.js &amp; server.js)</summary>
+          <pre><code>// studentInfo.js
+const studentDetails = {
+  name: "Siya Shekhawat",
+  rollNumber: "653",
+  usn: "01FE25BCS413",
+  course: "Computer Science and Engineering"
+};
+
+function getGreeting(name) {
+  return "Hello from Node.js, " + name + "!";
+}
+
+module.exports = { studentDetails, getGreeting };
+
+// server.js
+const http = require("http");
+const { studentDetails, getGreeting } = require("./studentInfo");
+const PORT = process.env.PORT || 3000;
+
+const server = http.createServer((req, res) =&gt; {
+  res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+  res.end("&lt;h1&gt;" + getGreeting(studentDetails.name) + "&lt;/h1&gt;");
+});
+
+server.listen(PORT, () =&gt; {
+  console.log("Node.js server is running at http://localhost:" + PORT + "/");
+});</code></pre>
+        </details>
       </article>
 
-      <article class="shot-section">
+      <!-- React.js -->
+      <article class="project-block">
         <div class="shot-header">
           <div>
-            <h3>React.js — Study Topic Tracker</h3>
-            <p class="muted">Screenshot of the Vite + React app running at <code>http://localhost:5173/</code>.</p>
+            <h3>5. React.js — Practical Screenshot</h3>
+            <p class="muted">React application built with Vite running locally at <code>http://localhost:5173/</code>.</p>
           </div>
-          <a href="react-project/dist/index.html" class="text-link">Open Live App &rarr;</a>
         </div>
         <figure class="shot-card shot-single">
-          <a href="images/react-app.png" target="_blank">
-            <img src="images/react-app.png" alt="React app running at localhost:5173">
+          <a href="images/react-campusbites.png" target="_blank">
+            <img src="images/react-campusbites.png" alt="CampusBites React app at localhost:5173">
           </a>
-          <figcaption>React Basics Practical — <code>http://localhost:5173/</code></figcaption>
+          <figcaption>React app running at <code>http://localhost:5173/</code></figcaption>
         </figure>
+        <details class="code-toggle">
+          <summary>View Code Snippet (App.jsx)</summary>
+          <pre><code>import { useState } from "react";
+
+function HeaderBanner({ name, college, subject }) {
+  return (
+    &lt;header className="header"&gt;
+      &lt;h1&gt;React Basics Practical&lt;/h1&gt;
+      &lt;p&gt;{name} &amp;bull; {college} &amp;bull; {subject}&lt;/p&gt;
+    &lt;/header&gt;
+  );
+}
+
+function App() {
+  const [practiceCount, setPracticeCount] = useState(0);
+  const [showTips, setShowTips] = useState(false);
+
+  return (
+    &lt;div className="page"&gt;
+      &lt;HeaderBanner
+        name="Siya Shekhawat"
+        college="KLE Technological University"
+        subject="Web Technologies"
+      /&gt;
+      &lt;p&gt;Exercises Done: {practiceCount}&lt;/p&gt;
+      &lt;button onClick={() =&gt; setPracticeCount(practiceCount + 1)}&gt;
+        +1 Exercise
+      &lt;/button&gt;
+      &lt;button onClick={() =&gt; setShowTips(!showTips)}&gt;
+        {showTips ? "Hide Study Notes" : "Show Study Notes"}
+      &lt;/button&gt;
+      {showTips &amp;&amp; &lt;p&gt;Components return JSX and use props &amp;amp; useState.&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}
+
+export default App;</code></pre>
+        </details>
       </article>
 
     </section>

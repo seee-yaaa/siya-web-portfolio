@@ -155,7 +155,7 @@ body {
 .section h3 {
   font-size: 1.05rem;
   color: #1f4e5f;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 /* About */
@@ -210,30 +210,15 @@ code {
   font-size: 0.88em;
 }
 
-/* Minimal Project Rows */
-.simple-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 24px;
-  margin-bottom: 34px;
+/* Project Blocks */
+.project-block {
+  border-top: 1px solid #e5e0d8;
+  padding: 22px 0;
 }
 
-.item {
-  border-top: 2px solid #e5e0d8;
-  padding-top: 14px;
-}
-
-.item p {
-  color: #4a4a4a;
-  font-size: 0.93rem;
-  margin-bottom: 10px;
-}
-
-/* Screenshots for Node.js & React */
-.shot-section {
-  border-top: 2px solid #e5e0d8;
-  padding-top: 24px;
-  margin-top: 28px;
+.project-block:first-of-type {
+  border-top: none;
+  padding-top: 4px;
 }
 
 .shot-header {
@@ -242,7 +227,7 @@ code {
   align-items: flex-end;
   gap: 16px;
   flex-wrap: wrap;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .muted {
@@ -250,17 +235,12 @@ code {
   font-size: 0.92rem;
 }
 
-.shot-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 18px;
-}
-
 .shot-card {
   background-color: #ffffff;
   border: 1px solid #e5e0d8;
   border-radius: 6px;
   padding: 8px;
+  margin-bottom: 12px;
 }
 
 .shot-single {
@@ -278,6 +258,40 @@ code {
   color: #666666;
   margin-top: 6px;
   text-align: center;
+}
+
+/* Collapsible Code Snippets */
+.code-toggle {
+  margin-top: 8px;
+}
+
+.code-toggle summary {
+  cursor: pointer;
+  color: #1f4e5f;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 6px 0;
+}
+
+.code-toggle summary:hover {
+  color: #b85437;
+}
+
+.code-toggle pre {
+  background-color: #f4f1ec;
+  border: 1px solid #e5e0d8;
+  border-radius: 6px;
+  padding: 14px;
+  margin-top: 6px;
+  overflow-x: auto;
+  line-height: 1.45;
+}
+
+.code-toggle pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.84rem;
+  color: #242424;
 }
 
 /* Footer */
