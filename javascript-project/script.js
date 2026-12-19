@@ -5,14 +5,14 @@ showTypesBtn.addEventListener("click", function () {
   let currentYear = 2;
   let enjoysWebDev = true;
   let skills = ["HTML", "CSS", "JavaScript"];
-  let collegeInfo = { name: "KLE Tech", city: "Hubballi" };
+  let collegeInfo = { name: "KLE Technological University", subject: "Web Technologies" };
 
   let result = "";
   result += "studentName = " + studentName + " (" + typeof studentName + ")<br>";
   result += "currentYear = " + currentYear + " (" + typeof currentYear + ")<br>";
   result += "enjoysWebDev = " + enjoysWebDev + " (" + typeof enjoysWebDev + ")<br>";
   result += "skills = [" + skills.join(", ") + "] (" + typeof skills + " / Array)<br>";
-  result += "collegeInfo = " + collegeInfo.name + ", " + collegeInfo.city + " (" + typeof collegeInfo + ")";
+  result += "collegeInfo = " + collegeInfo.name + ", " + collegeInfo.subject + " (" + typeof collegeInfo + ")";
 
   document.getElementById("typesOutput").innerHTML = result;
 });

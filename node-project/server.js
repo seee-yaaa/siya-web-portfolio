@@ -159,7 +159,7 @@ const server = http.createServer((req, res) => {
     res.end(
       renderPage(
         "Not Found",
-        `<h2>404 — Page Not Found</h2><p>The route <code>${req.url}</code> does not exist. Go back to <a href="/">Home</a>.</p>`
+        `<h2>404 — Page Not Found</h2><p>This page does not exist. Go back to <a href="/">Home</a>.</p>`
       )
     );
   }

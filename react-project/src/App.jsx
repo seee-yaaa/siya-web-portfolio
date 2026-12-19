@@ -164,7 +164,7 @@ function App() {
       </main>
 
       <footer className="footer">
-        <p>Built with React + Vite &bull; Running at http://localhost:5173/</p>
+        <p>Built with React + Vite &bull; Siya Shekhawat</p>
       </footer>
     </div>
   );
