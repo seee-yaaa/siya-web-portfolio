@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Practical | Siya Shekhawat</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #faf8f5;
+      color: #262626;
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+    }
+
+    header {
+      background-color: #1f4e5f;
+      color: white;
+      text-align: center;
+      padding: 24px 16px;
+      border-bottom: 5px solid #c45c3e;
+    }
+
+    header h1 {
+      margin: 0 0 6px 0;
+    }
+
+    header p {
+      margin: 0 0 10px 0;
+      color: #f2ede6;
+    }
+
+    header a {
+      color: #ffd9c7;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    header a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 940px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #dfd7cb;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      color: #1f4e5f;
+      margin-top: 0;
+      border-bottom: 2px solid #ece3d7;
+      padding-bottom: 6px;
+      font-size: 1.25rem;
+    }
+
+    label {
+      display: inline-block;
+      margin: 6px 8px 6px 0;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="email"],
+    textarea {
+      padding: 8px 10px;
+      border: 1px solid #c7bdb0;
+      border-radius: 4px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    button {
+      background-color: #1f4e5f;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      margin: 6px 6px 6px 0;
+    }
+
+    button:hover {
+      background-color: #c45c3e;
+    }
+
+    .output-box {
+      background-color: #f4efe8;
+      border-left: 4px solid #1f4e5f;
+      padding: 10px 14px;
+      margin-top: 10px;
+      border-radius: 3px;
+    }
+
+    .highlight-area {
+      background-color: #eef5f7;
+      border: 1px solid #b8cfd6;
+      padding: 14px;
+      border-radius: 6px;
+      margin-top: 10px;
+    }
+
+    .form-row {
+      margin-bottom: 12px;
+    }
+
+    .form-row label {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .form-row input,
+    .form-row textarea {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .error-msg {
+      color: #b52b27;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    .success-msg {
+      color: #1f6b3b;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    footer {
+      background-color: #1f4e5f;
+      color: #f2ede6;
+      text-align: center;
+      padding: 14px;
+      margin-top: 24px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>JavaScript Basics Practical</h1>
+    <p>Interactive examples covering core JavaScript concepts — by Siya Shekhawat</p>
+    <a href="../index.html">&larr; Back to Main Portfolio</a>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. Variables & Data Types -->
+    <section class="card">
+      <h2>1. Variables and Data Types</h2>
+      <p>Click the button to display basic JavaScript variables and their types using <code>typeof</code>.</p>
+      <button id="showTypesBtn">Show Variables &amp; Types</button>
+      <div id="typesOutput" class="output-box">Output will appear here.</div>
+    </section>
+
+    <!-- 2. Operators -->
+    <section class="card">
+      <h2>2. Operators (Simple Calculator)</h2>
+      <label for="num1">First Number:</label>
+      <input type="number" id="num1" value="12">
+      <label for="num2">Second Number:</label>
+      <input type="number" id="num2" value="4">
+      <br>
+      <button onclick="calculate('+')">Add (+)</button>
+      <button onclick="calculate('-')">Subtract (-)</button>
+      <button onclick="calculate('*')">Multiply (*)</button>
+      <button onclick="calculate('/')">Divide (/)</button>
+      <div id="calcOutput" class="output-box">Result will appear here.</div>
+    </section>
+
+    <!-- 3. Conditional Statements -->
+    <section class="card">
+      <h2>3. Conditional Statements (Marks Grade Checker)</h2>
+      <label for="marksInput">Enter Marks (0 – 100):</label>
+      <input type="number" id="marksInput" placeholder="e.g. 82">
+      <button id="checkGradeBtn">Check Grade</button>
+      <div id="gradeOutput" class="output-box">Enter marks to see your grade.</div>
+    </section>
+
+    <!-- 4. Loops -->
+    <section class="card">
+      <h2>4. Loops (Multiplication Table)</h2>
+      <label for="tableNum">Number:</label>
+      <input type="number" id="tableNum" value="5">
+      <button id="generateTableBtn">Generate Table</button>
+      <div id="tableOutput" class="output-box">Multiplication table will appear here.</div>
+    </section>
+
+    <!-- 5. Functions -->
+    <section class="card">
+      <h2>5. Functions (Greeting Generator)</h2>
+      <label for="greetName">Your Name:</label>
+      <input type="text" id="greetName" placeholder="Type your name">
+      <button id="greetBtn">Greet Me</button>
+      <div id="greetOutput" class="output-box">Enter a name and click the button.</div>
+    </section>
+
+    <!-- 6. Arrays -->
+    <section class="card">
+      <h2>6. Arrays (My Web Topics List)</h2>
+      <label for="newTopic">Add a Topic:</label>
+      <input type="text" id="newTopic" placeholder="e.g. Fetch API">
+      <button id="addTopicBtn">Add to Array</button>
+      <div class="output-box">
+        <p id="topicCount"></p>
+        <ul id="topicList"></ul>
+      </div>
+    </section>
+
+    <!-- 7. DOM Manipulation & Button Clicks -->
+    <section class="card">
+      <h2>7. DOM Manipulation &amp; Button Clicks</h2>
+      <button id="changeTextBtn">Change Message</button>
+      <button id="changeColorBtn">Change Box Color</button>
+      <button id="resetDomBtn">Reset Box</button>
+      <div id="domBox" class="highlight-area">
+        This box can be updated using JavaScript DOM methods.
+      </div>
+    </section>
+
+    <!-- 8. Basic Form Validation -->
+    <section class="card">
+      <h2>8. Basic Form Validation (Feedback Form)</h2>
+      <form id="feedbackForm" novalidate>
+        <div class="form-row">
+          <label for="userName">Name:</label>
+          <input type="text" id="userName" placeholder="Enter your name">
+        </div>
+        <div class="form-row">
+          <label for="userEmail">Email:</label>
+          <input type="email" id="userEmail" placeholder="name@example.com">
+        </div>
+        <div class="form-row">
+          <label for="userMessage">Message (minimum 10 characters):</label>
+          <textarea id="userMessage" rows="3" placeholder="Write a short note..."></textarea>
+        </div>
+        <button type="submit">Submit Feedback</button>
+      </form>
+      <p id="formResult"></p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Siya Shekhawat &bull; Web Technologies Lab (JavaScript Practical)</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

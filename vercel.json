@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "buildCommand": "cd react-project && npm install && npm run build",
+  "outputDirectory": ".",
+  "cleanUrls": false
+}

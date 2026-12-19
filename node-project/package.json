@@ -1,0 +1,9 @@
+{
+  "name": "siya-node-project",
+  "version": "1.0.0",
+  "description": "Beginner Node.js HTTP server practical by Siya Shekhawat",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

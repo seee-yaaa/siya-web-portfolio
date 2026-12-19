@@ -1,0 +1,5 @@
+node_modules/
+react-project/node_modules/
+node-project/node_modules/
+.DS_Store
+.vercel/

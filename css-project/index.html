@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Practical | Siya Shekhawat</title>
+
+  <!-- External CSS file -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Internal CSS example -->
+  <style>
+    .internal-box {
+      background-color: #eef5f7;
+      border-left: 5px solid #1f4e5f;
+      padding: 16px 20px;
+      margin: 16px 0;
+      border-radius: 4px;
+    }
+
+    .internal-heading {
+      color: #1f4e5f;
+      font-family: Georgia, serif;
+      letter-spacing: 0.5px;
+      margin-top: 0;
+    }
+
+    .text-demo-upper {
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #8c3f2b;
+      font-weight: bold;
+    }
+
+    .text-demo-underline {
+      text-decoration: underline;
+      text-decoration-color: #1f4e5f;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="page-header">
+    <h1>CSS Concepts Practical</h1>
+    <p>Demonstrating Inline, Internal, and External CSS — by Siya Shekhawat</p>
+    <a href="../index.html" class="back-link">&larr; Back to Main Portfolio</a>
+  </header>
+
+  <main class="container">
+
+    <section class="card">
+      <h2>1. Inline CSS</h2>
+      <p>Inline CSS is written directly inside an HTML tag using the <code>style</code> attribute.</p>
+      <p style="color: #9e3a26; background-color: #fceee9; padding: 12px; border: 1px dashed #c45c3e; font-size: 16px;">
+        This paragraph is styled using <strong>inline CSS</strong> with custom text color, light background, dashed border, and padding.
+      </p>
+      <p style="font-family: 'Courier New', monospace; background-color: #262626; color: #f7f4ef; padding: 10px;">
+        Inline style example: &lt;p style="color: #9e3a26; padding: 12px;"&gt;
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>2. Internal CSS</h2>
+      <div class="internal-box">
+        <h3 class="internal-heading">Styled with the &lt;style&gt; Tag</h3>
+        <p>
+          This box uses rules placed inside the <code>&lt;head&gt;</code> section of this HTML file.
+          It applies a soft teal background, left accent border, Georgia serif font, and spacing.
+        </p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. External CSS</h2>
+      <p>
+        The overall layout, header, cards, buttons, grid, and footer on this page are styled using the separate
+        <code>style.css</code> file linked with <code>&lt;link rel="stylesheet" href="style.css"&gt;</code>.
+      </p>
+      <span class="sample-btn">Hover Over Me</span>
+    </section>
+
+    <section class="card">
+      <h2>4. Colors, Backgrounds &amp; Text Formatting</h2>
+      <div class="color-row">
+        <div class="swatch teal">Deep Teal<br>#1f4e5f</div>
+        <div class="swatch terracotta">Terracotta<br>#c45c3e</div>
+        <div class="swatch sandstone">Sandstone<br>#efe8dd</div>
+        <div class="swatch sage">Soft Sage<br>#d8e8dc</div>
+      </div>
+
+      <div class="text-samples">
+        <p class="font-sans"><strong>Sans-serif font:</strong> Clean and easy to read for body text (Segoe UI / Arial).</p>
+        <p class="font-serif"><strong>Serif font:</strong> Classic look often used for headings or articles (Georgia).</p>
+        <p class="font-mono"><strong>Monospace font:</strong> Used for displaying code snippets (Courier New).</p>
+        <p class="text-demo-upper">Uppercase text with letter spacing</p>
+        <p class="text-demo-underline">Italic text with colored underline decoration</p>
+        <p class="text-center-note">This line is aligned to the center using <code>text-align: center</code>.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>5. Box Model: Margin, Border &amp; Padding</h2>
+      <p>The outer orange space represents margin, the dark frame is the border, and the inner teal space is padding.</p>
+      <div class="margin-demo">
+        <span class="box-label">Margin (outside space)</span>
+        <div class="border-demo">
+          <span class="box-label">Border (solid 4px frame)</span>
+          <div class="content-demo">
+            Content Area (with padding around this text)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>6. Different Border Styles</h2>
+      <div class="border-grid">
+        <div class="b-box b-solid">Solid Border</div>
+        <div class="b-box b-dashed">Dashed Border</div>
+        <div class="b-box b-dotted">Dotted Border</div>
+        <div class="b-box b-double">Double Border</div>
+        <div class="b-box b-rounded">Rounded Corners</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>7. Basic Two-Column Layout (Flexbox)</h2>
+      <p>Flexbox makes it easy to place sections side by side and wrap them cleanly on smaller screens.</p>
+      <div class="flex-layout">
+        <div class="flex-col">
+          <h3>Left Column</h3>
+          <p>This column uses <code>flex: 1</code> so it shares the available horizontal space equally with its neighbor.</p>
+        </div>
+        <div class="flex-col">
+          <h3>Right Column</h3>
+          <p>On a phone screen, <code>flex-wrap: wrap</code> moves this column underneath the left column automatically.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="page-footer">
+    <p>Siya Shekhawat &bull; Web Technologies Lab (CSS Practical)</p>
+  </footer>
+
+</body>
+</html>
